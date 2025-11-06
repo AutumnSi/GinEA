@@ -1,4 +1,4 @@
-package model
+package entity
 
 import (
 	"time"
@@ -15,7 +15,7 @@ type User struct {
 	Nickname  string         `gorm:"type:varchar(50)" json:"nickname"`
 	Phone     string         `gorm:"type:varchar(20)" json:"phone"`
 	Status    int8           `gorm:"type:tinyint;default:1" json:"status"` // 1:正常 2:禁用
-	Role      string         `gorm:"type:tinyint;default:1" json:"role"`   // 1:普通用户 2:管理员
+	Role      int8           `gorm:"type:tinyint;default:1" json:"role"`   // 1:普通用户 2:管理员
 	LastLogin *time.Time     `gorm:"type:datetime" json:"last_login"`
 	CreatedAt time.Time      `gorm:"type:datetime;autoCreateTime" json:"created_at"`
 	UpdatedAt time.Time      `gorm:"type:datetime;autoUpdateTime" json:"updated_at"`
@@ -23,7 +23,7 @@ type User struct {
 }
 
 // TableName 指定表名
-func (User) TableName() string {
+func (*User) TableName() string {
 	return "users"
 }
 
@@ -35,8 +35,8 @@ const (
 
 // UserRole 用户角色常量
 const (
-	UserRoleUser  = "user"
-	UserRoleAdmin = "admin"
+	UserRoleUser  = 1
+	UserRoleAdmin = 2
 )
 
 // BeforeCreate 创建前的钩子函数

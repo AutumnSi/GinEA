@@ -1,9 +1,11 @@
-package model
+package database
 
 import (
 	"fmt"
 	"log"
 	"time"
+
+	"GinEA/internal/core/entity"
 
 	"GinEA/configs"
 	"gorm.io/driver/mysql"
@@ -49,8 +51,8 @@ func AutoMigrate() error {
 	}
 	// 自动迁移表结构
 	err := DB.AutoMigrate(
-		&User{},
-		&EA{},
+		&entity.User{},
+		&entity.EA{},
 	)
 	if err != nil {
 		return fmt.Errorf("自动迁移失败: %v", err)
